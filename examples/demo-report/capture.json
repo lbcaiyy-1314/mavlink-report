@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-24T00:14:05+08:00",
+  "mavlink": {
+    "label": "内置模拟 MAVLink 遥测",
+    "kind": "demo",
+    "file": "mavlink.tlog",
+    "dialect": "common",
+    "bitrate_bps": null
+  },
+  "can": {
+    "label": "内置模拟 CAN / DroneCAN",
+    "kind": "demo",
+    "file": "can.log",
+    "dialect": null,
+    "bitrate_bps": 1000000
+  },
+  "warnings": []
+}

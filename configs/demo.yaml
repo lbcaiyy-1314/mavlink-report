@@ -1,0 +1,70 @@
+schema_version: 1
+
+report:
+  title: "MAVLink / DroneCAN 链路巡检"
+  device: "Demo Drone"
+  operator: "mavlink-report demo"
+  notes: "模拟数据：故意注入 2 个 MAVLink 序号缺口和 1 个 DroneCAN 异常节点，用于展示 WARN / FAIL 判定。"
+
+capture:
+  duration_s: 10.0
+  sample_interval_s: 1.0
+
+mavlink:
+  connection: ""
+  dialect: "common"
+
+can:
+  interface: "socketcan"
+  channel: ""
+  bitrate: 1000000
+  log: ""
+
+checks:
+  heartbeat_hz:
+    min: 0.5
+    max: 2.0
+    label: "心跳频率"
+  message_rate_hz:
+    min: 5
+    label: "消息频率"
+  seq_loss_pct:
+    max: 5.0
+    warn_max: 0.5
+    label: "估计消息丢失率"
+  battery_voltage_min_v:
+    min: 11.2
+    label: "最低电池电压"
+  battery_remaining_min_pct:
+    min: 20
+    label: "最低剩余电量"
+  cpu_load_max_pct:
+    max: 85
+    label: "最大 CPU 负载"
+  gps_fix_type_min:
+    min: 3
+    label: "最低 GPS Fix 类型"
+  gps_satellites_min:
+    min: 8
+    label: "最少卫星数"
+  statustext_error_count:
+    max: 0
+    label: "错误级状态文本"
+  can_frame_rate_hz:
+    min: 5
+    label: "CAN 帧率"
+  can_error_frames:
+    max: 0
+    label: "CAN 错误帧"
+  can_bus_load_pct:
+    max: 60
+    label: "CAN 估算负载"
+  dronecan_nodes_online:
+    min: 3
+    label: "DroneCAN 在线节点"
+  dronecan_unhealthy_nodes:
+    max: 0
+    label: "DroneCAN 异常节点"
+  dronecan_decode_errors:
+    max: 0
+    label: "DroneCAN 解码错误"

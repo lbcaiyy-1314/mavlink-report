@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mavlink-report"
+dynamic = ["version"]
+description = "Capture MAVLink and CAN telemetry and generate self-contained link health reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "mavlink-report contributors" }]
+keywords = [
+  "mavlink",
+  "dronecan",
+  "can",
+  "uart",
+  "serial",
+  "telemetry",
+  "drone",
+  "test-report",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+  "Topic :: System :: Hardware",
+]
+dependencies = [
+  "pymavlink>=2.4.40",
+  "python-can>=4.3",
+  "pyserial>=3.5",
+  "dronecan>=1.0.20",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+mavlink-report = "mavlink_report.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lbcaiyy-1314/mavlink-report"
+Repository = "https://github.com/lbcaiyy-1314/mavlink-report"
+Issues = "https://github.com/lbcaiyy-1314/mavlink-report/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "mavlink_report.__version__" }
+
+[tool.setuptools.package-data]
+mavlink_report = ["resources/*.yaml", "resources/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

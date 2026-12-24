@@ -1,0 +1,75 @@
+# mavlink-report 示例配置
+# 复制后按实际飞控、串口/CAN 适配器和测试台架修改。
+
+schema_version: 1
+
+report:
+  title: "MAVLink / CAN 链路巡检"
+  device: "Lab Drone"
+  operator: "Test Operator"
+  notes: "上电或回归测试时采集；首次真机使用请先核对 MAVLink 版本、串口参数和 CAN 波特率。"
+
+capture:
+  # 实时采集持续时间（秒）；文件回放时忽略。
+  duration_s: 10.0
+  # 图表/趋势的时间切片（秒）。
+  sample_interval_s: 1.0
+
+mavlink:
+  # 串口: serial:/dev/ttyUSB0:57600
+  # UDP : udpin:0.0.0.0:14550
+  # TCP : tcp:127.0.0.1:5760
+  # 回放: /path/to/flight.tlog
+  connection: "serial:/dev/ttyUSB0:57600"
+  dialect: "common"
+
+can:
+  interface: "socketcan"
+  # 留空则只用 can.log 回放（如果也留空则不启用 CAN）。
+  # 实时采集时填写 can0 / vcan0 / slcan 设备等。
+  channel: ""
+  bitrate: 1000000
+  # candump -L 兼容格式 CAN 日志；设置后优先于实时 CAN。
+  log: ""
+
+checks:
+  heartbeat_hz:
+    min: 0.5
+    max: 2.0
+    label: "心跳频率"
+  seq_loss_pct:
+    max: 1.0
+    label: "估计消息丢失率"
+  battery_voltage_min_v:
+    min: 10.5
+    label: "最低电池电压"
+  battery_remaining_min_pct:
+    min: 20
+    label: "最低剩余电量"
+  cpu_load_max_pct:
+    max: 85
+    label: "最大 CPU 负载"
+  gps_fix_type_min:
+    min: 3
+    label: "最低 GPS Fix 类型"
+  gps_satellites_min:
+    min: 8
+    label: "最少卫星数"
+  statustext_error_count:
+    max: 0
+    label: "错误级状态文本"
+  statustext_warning_count:
+    max: 2
+    label: "警告级状态文本"
+  can_frame_rate_hz:
+    min: 1
+    label: "CAN 帧率"
+  can_error_frames:
+    max: 0
+    label: "CAN 错误帧"
+  dronecan_nodes_online:
+    min: 1
+    label: "DroneCAN 在线节点"
+  dronecan_unhealthy_nodes:
+    max: 0
+    label: "DroneCAN 异常节点"

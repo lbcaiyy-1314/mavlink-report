@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-24T00:14:05+08:00",
+  "tool": {
+    "name": "mavlink-report",
+    "version": "0.1.0"
+  },
+  "report": {
+    "title": "MAVLink / DroneCAN 链路巡检",
+    "device": "Demo Drone",
+    "operator": "mavlink-report demo",
+    "notes": "模拟数据：故意注入 2 个 MAVLink 序号缺口和 1 个 DroneCAN 异常节点，用于展示 WARN / FAIL 判定。"
+  },
+  "capture": {
+    "captured_at": "2026-12-24T00:14:05+08:00"
+  },
+  "overall": "fail",
+  "summary": {
+    "sources": 2,
+    "checks": 15,
+    "pass": 13,
+    "warn": 1,
+    "fail": 1,
+    "skip": 0
+  },
+  "warnings": [],
+  "metrics": {
+    "message_count": 81.0,
+    "message_rate_hz": 8.526315789473685,
+    "system_count": 1.0,
+    "component_count": 1.0,
+    "heartbeat_hz": 1.0526315789473684,
+    "heartbeat_jitter_ms": 0.0,
+    "seq_gap_count": 2.0,
+    "seq_loss_pct": 2.4096385542168677,
+    "battery_voltage_min_v": 11.8,
+    "battery_voltage_last_v": 11.8,
+    "battery_current_max_a": 20.49,
+    "battery_remaining_min_pct": 81.0,
+    "cpu_load_max_pct": 57.5,
+    "sensor_unhealthy_count": 0.0,
+    "gps_fix_type_min": 3.0,
+    "gps_satellites_min": 12.0,
+    "gps_hdop_max": 0.98,
+    "rc_rssi_min": 238.0,
+    "radio_rssi_min": 188.0,
+    "radio_remote_rssi_min": 176.0,
+    "radio_rxerrors": 0.0,
+    "statustext_error_count": 0.0,
+    "statustext_warning_count": 1.0,
+    "can_frame_count": 130.0,
+    "can_frame_rate_hz": 13.17122608990144,
+    "can_unique_ids": 5.0,
+    "can_error_frames": 0.0,
+    "can_bus_load_pct": 0.13606889722105872,
+    "dronecan_nodes_seen": 3.0,
+    "dronecan_nodes_online": 3.0,
+    "dronecan_unhealthy_nodes": 1.0,
+    "dronecan_decode_errors": 0.0
+  },
+  "checks": [
+    {
+      "metric": "heartbeat_hz",
+      "label": "心跳频率",
+      "value": 1.0526315789473684,
+      "unit": "Hz",
+      "section": "mavlink",
+      "status": "pass",
+      "requirement": "0.500 – 2.000 Hz",
+      "message": "实测 1.053 Hz，符合判据",
+      "rule": {
+        "min": 0.5,
+        "max": 2.0,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "message_rate_hz",
+      "label": "消息频率",
+      "value": 8.526315789473685,
+      "unit": "Hz",
+      "section": "mavlink",
+      "status": "pass",
+      "requirement": "≥ 5.00 Hz",
+      "message": "实测 8.53 Hz，符合判据",
+      "rule": {
+        "min": 5.0,
+        "max": null,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "seq_loss_pct",
+      "label": "估计消息丢失率",
+      "value": 2.4096385542168677,
+      "unit": "%",
+      "section": "mavlink",
+      "status": "warn",
+      "requirement": "≤ 5.00 %（建议 ≤ 0.50 %）",
+      "message": "实测 2.41 %，高于建议上限 0.50 %",
+      "rule": {
+        "min": null,
+        "max": 5.0,
+        "warn_min": null,
+        "warn_max": 0.5
+      }
+    },
+    {
+      "metric": "battery_voltage_min_v",
+      "label": "最低电池电压",
+      "value": 11.8,
+      "unit": "V",
+      "section": "mavlink",
+      "status": "pass",
+      "requirement": "≥ 11.20 V",
+      "message": "实测 11.80 V，符合判据",
+      "rule": {
+        "min": 11.2,
+        "max": null,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "battery_remaining_min_pct",
+      "label": "最低剩余电量",
+      "value": 81.0,
+      "unit": "%",
+      "section": "mavlink",
+      "status": "pass",
+      "requirement": "≥ 20.0 %",
+      "message": "实测 81.0 %，符合判据",
+      "rule": {
+        "min": 20.0,
+        "max": null,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "cpu_load_max_pct",
+      "label": "最大 CPU 负载",
+      "value": 57.5,
+      "unit": "%",
+      "section": "mavlink",
+      "status": "pass",
+      "requirement": "≤ 85.0 %",
+      "message": "实测 57.5 %，符合判据",
+      "rule": {
+        "min": null,
+        "max": 85.0,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "gps_fix_type_min",
+      "label": "最低 GPS Fix 类型",
+      "value": 3.0,
+      "unit": "",
+      "section": "mavlink",
+      "status": "pass",
+      "requirement": "≥ 3",
+      "message": "实测 3，符合判据",
+      "rule": {
+        "min": 3.0,
+        "max": null,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "gps_satellites_min",
+      "label": "最少卫星数",
+      "value": 12.0,
+      "unit": "颗",
+      "section": "mavlink",
+      "status": "pass",
+      "requirement": "≥ 8 颗",
+      "message": "实测 12 颗，符合判据",
+      "rule": {
+        "min": 8.0,
+        "max": null,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "statustext_error_count",
+      "label": "错误级状态文本",
+      "value": 0.0,
+      "unit": "条",
+      "section": "mavlink",
+      "status": "pass",
+      "requirement": "≤ 0 条",
+      "message": "实测 0 条，符合判据",
+      "rule": {
+        "min": null,
+        "max": 0.0,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "can_frame_rate_hz",
+      "label": "CAN 帧率",
+      "value": 13.17122608990144,
+      "unit": "帧/s",
+      "section": "can",
+      "status": "pass",
+      "requirement": "≥ 5.0 帧/s",
+      "message": "实测 13.2 帧/s，符合判据",
+      "rule": {
+        "min": 5.0,
+        "max": null,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "can_error_frames",
+      "label": "CAN 错误帧",
+      "value": 0.0,
+      "unit": "帧",
+      "section": "can",
+      "status": "pass",
+      "requirement": "≤ 0 帧",
+      "message": "实测 0 帧，符合判据",
+      "rule": {
+        "min": null,
+        "max": 0.0,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "can_bus_load_pct",
+      "label": "CAN 估算负载",
+      "value": 0.13606889722105872,
+      "unit": "%",
+      "section": "can",
+      "status": "pass",
+      "requirement": "≤ 60.0 %",
+      "message": "实测 0.1 %，符合判据",
+      "rule": {
+        "min": null,
+        "max": 60.0,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "dronecan_nodes_online",
+      "label": "DroneCAN 在线节点",
+      "value": 3.0,
+      "unit": "个",
+      "section": "can",
+      "status": "pass",
+      "requirement": "≥ 3 个",
+      "message": "实测 3 个，符合判据",
+      "rule": {
+        "min": 3.0,
+        "max": null,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "dronecan_unhealthy_nodes",
+      "label": "DroneCAN 异常节点",
+      "value": 1.0,
+      "unit": "个",
+      "section": "can",
+      "status": "fail",
+      "requirement": "≤ 0 个",
+      "message": "实测 1 个，高于上限 0 个",
+      "rule": {
+        "min": null,
+        "max": 0.0,
+        "warn_min": null,
+        "warn_max": null
+      }
+    },
+    {
+      "metric": "dronecan_decode_errors",
+      "label": "DroneCAN 解码错误",
+      "value": 0.0,
+      "unit": "次",
+      "section": "can",
+      "status": "pass",
+      "requirement": "≤ 0 次",
+      "message": "实测 0 次，符合判据",
+      "rule": {
+        "min": null,
+        "max": 0.0,
+        "warn_min": null,
+        "warn_max": null
+      }
+    }
+  ],
+  "sources": {
+    "mavlink": {
+      "label": "内置模拟 MAVLink 遥测",
+      "kind": "demo",
+      "file": "mavlink.tlog"
+    },
+    "can": {
+      "label": "内置模拟 CAN / DroneCAN",
+      "kind": "demo",
+      "file": "can.log"
+    }
+  },
+  "mavlink": {
+    "source": "内置模拟 MAVLink 遥测",
+    "dialect": "common",
+    "duration_s": 9.5,
+    "message_count": 81,
+    "message_rate_hz": 8.526315789473685,
+    "messages_by_type": {
+      "RC_CHANNELS": 20,
+      "SYS_STATUS": 20,
+      "GPS_RAW_INT": 10,
+      "HEARTBEAT": 10,
+      "RADIO_STATUS": 10,
+      "VFR_HUD": 10,
+      "STATUSTEXT": 1
+    },
+    "system_count": 1,
+    "component_count": 1,
+    "primary_system": 1,
+    "primary_component": 1,
+    "vehicle_type": "MAV_TYPE_QUADROTOR",
+    "autopilot": "MAV_AUTOPILOT_ARDUPILOTMEGA",
+    "system_status": "MAV_STATE_ACTIVE",
+    "heartbeat_hz": 1.0526315789473684,
+    "heartbeat_jitter_ms": 0.0,
+    "seq_gap_count": 2,
+    "seq_loss_pct": 2.4096385542168677,
+    "battery_voltage_min_v": 11.8,
+    "battery_voltage_last_v": 11.8,
+    "battery_current_max_a": 20.49,
+    "battery_remaining_min_pct": 81.0,
+    "cpu_load_max_pct": 57.5,
+    "sensor_unhealthy_count": 0,
+    "gps_fix_type_min": 3,
+    "gps_satellites_min": 12,
+    "gps_hdop_max": 0.98,
+    "rc_rssi_min": 238,
+    "radio_rssi_min": 188,
+    "radio_remote_rssi_min": 176,
+    "radio_rxerrors": 0,
+    "statustext_error_count": 0,
+    "statustext_warning_count": 1,
+    "status_texts": [
+      {
+        "time_s": 6.0,
+        "severity": 4,
+        "severity_name": "MAV_SEVERITY_WARNING",
+        "text": "PreArm: EKF compass variance"
+      }
+    ],
+    "warnings": []
+  },
+  "can": {
+    "source": "内置模拟 CAN / DroneCAN",
+    "bitrate_bps": 1000000,
+    "duration_s": 9.869999885559082,
+    "frame_count": 130,
+    "frame_rate_hz": 13.17122608990144,
+    "unique_ids": 5,
+    "error_frame_count": 0,
+    "bus_load_pct": 0.13606889722105872,
+    "top_ids": [
+      {
+        "id": "0x123",
+        "extended": false,
+        "count": 50,
+        "rate_hz": 5.065856188423631,
+        "dlc": 8,
+        "sample_data": "0002030405060708"
+      },
+      {
+        "id": "0x2AB",
+        "extended": false,
+        "count": 50,
+        "rate_hz": 5.065856188423631,
+        "dlc": 4,
+        "sample_data": "AA005510"
+      },
+      {
+        "id": "0x1E01550A",
+        "extended": true,
+        "count": 10,
+        "rate_hz": 1.0131712376847262,
+        "dlc": 8,
+        "sample_data": "C8000000000000C0"
+      },
+      {
+        "id": "0x1E01550B",
+        "extended": true,
+        "count": 10,
+        "rate_hz": 1.0131712376847262,
+        "dlc": 8,
+        "sample_data": "D2000000000000C0"
+      },
+      {
+        "id": "0x1E01550C",
+        "extended": true,
+        "count": 10,
+        "rate_hz": 1.0131712376847262,
+        "dlc": 8,
+        "sample_data": "DC000000800000C0"
+      }
+    ],
+    "dronecan": {
+      "nodes_seen": 3,
+      "nodes_online": 3,
+      "unhealthy_nodes": 1,
+      "decode_errors": 0,
+      "nodes": [
+        {
+          "node_id": 10,
+          "health": 0,
+          "health_name": "OK",
+          "mode": 0,
+          "mode_name": "OPERATIONAL",
+          "uptime_s": 209,
+          "last_seen_s": 9.0,
+          "online": true,
+          "vendor_status_code": 0
+        },
+        {
+          "node_id": 11,
+          "health": 0,
+          "health_name": "OK",
+          "mode": 0,
+          "mode_name": "OPERATIONAL",
+          "uptime_s": 219,
+          "last_seen_s": 9.0,
+          "online": true,
+          "vendor_status_code": 0
+        },
+        {
+          "node_id": 12,
+          "health": 2,
+          "health_name": "ERROR",
+          "mode": 0,
+          "mode_name": "OPERATIONAL",
+          "uptime_s": 229,
+          "last_seen_s": 9.0,
+          "online": true,
+          "vendor_status_code": 0
+        }
+      ]
+    },
+    "warnings": []
+  }
+}
